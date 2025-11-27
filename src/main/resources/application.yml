@@ -1,0 +1,25 @@
+
+spring:
+  # ----------------------------------------------
+  # 1️⃣ Configuração padrão (usada quando nenhum perfil está ativo)
+  # -------------------------------------------------
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/library   # <‑ nome do DB
+    username: root                             # <‑ usuário
+    password: admin123!                                 # <‑ senha
+    hikari:
+      maximum-pool-size: 10                         # pool de conexões
+      minimum-idle: 2
+      idle-timeout: 300000                               # 5 min
+      max-lifetime: 1800000              # 30 min
+      connection-timeout: 30000           # 30                                                                                                                                               s
+
+  jpa:
+    hibernate:
+      ddl-auto: create            # nunca cria/escreve schema em prod
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false                 # habilite true só em dev/debug
